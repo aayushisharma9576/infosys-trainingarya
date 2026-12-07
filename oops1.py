@@ -9,5 +9,7 @@ class human():
         print("Name:", self.name)
         print("Age:", self.age)
 tarzan = human("Tarzan", 30)
-tarzan.display_info()        
+tarzan.display_info()
+
+       
         
