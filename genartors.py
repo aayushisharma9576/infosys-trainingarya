@@ -5,4 +5,9 @@ def fibonacci(n):
         yield a
         a, b = b, a + b
         
-fibi=fb(10)        
+fibi=fibonacci(10)     
+print("fibonacci series using genrators")
+for num in fibi:
+    print(num)
+    
+    
