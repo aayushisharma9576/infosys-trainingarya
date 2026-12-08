@@ -1,20 +1,42 @@
 import smtplib
+import ssl
+from email.message import EmailMessage
 
+sender_email = "ayushisharma9576@gmail.com"
+receiver_email = "yanamidha1@gmail.com"
+password = "qquk chxu ozar hzml"
 
-sender = 'ayushisharma9576@gmail.com'
-reciever = 'yanamidha1@gmail.com'
-password = 'Ayushii@95766'
-message = "hdhdendndbnd"
+# Create Email
+msg = EmailMessage()
 
+msg["Subject"] = "Python SMTP Testing"
+msg["From"] = sender_email
+msg["To"] = receiver_email
 
-server = smtplib.SMTP('smtp.gmail.com', 587)
+msg.set_content("""
+yana kumari ,u are so batameez
+you are fired
+""")
 
-server.starttls()
+# SMTP Configuration
+smtp_server = "smtp.gmail.com"
+smtp_port = 465
 
-server.login(sender, password)
+context = ssl.create_default_context()
 
-server.sendmail(sender, reciever, message)
+# Send Email
+try:
+    with smtplib.SMTP_SSL(
+        smtp_server,
+        smtp_port,
+        context=context
+    ) as server:
 
-server.quit()
+        server.login(sender_email, password)
 
-print("Email sent successfully!")
+        server.send_message(msg)
+
+    print("Email sent successfully!")
+
+except Exception as e:
+    print("Error:", e)
